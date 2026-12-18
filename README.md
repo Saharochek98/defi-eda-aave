@@ -13,6 +13,8 @@ A Python research project examining historical Aave data and comparing Aave with
 
 ## Data sources
 
+**Data acquisition code (HW5 revision):** [Data_Collection.ipynb](Data_Collection.ipynb) explicitly presents the original HTTP, GraphQL and RPC requests for all five required tools, exact research windows, pagination, authentication configuration, source modules and executable calls to the original collectors. Open it alongside the analysis notebook. The default is offline (`RUN_LIVE = False`); set it to `True` with your own credentials to attempt collection. The original analysis snapshot and approved PDF remain unchanged.
+
 | Tool | Actual use |
 | --- | --- |
 | DeFiLlama | Daily protocol/chain TVL, Aave fees and protocol revenue |
@@ -37,6 +39,7 @@ The notebook embeds fixed research inputs, source URLs, collection timestamps, c
 
 ```text
 DeFi_EDA.ipynb                 # Standalone notebook with 11 saved figures
+Data_Collection.ipynb         # Original five-provider queries and optional live collection
 reports/
   DeFi_EDA_Report.pdf          # Approved 10-page report
   USDC_CHECK_REPORT.md         # Independent historical-state check
@@ -69,7 +72,7 @@ Run all notebook cells. No API keys, external datasets or `src/` imports are nee
 python -m unittest discover -s tests -v
 ```
 
-For live collection, copy `.env.example` to `.env` and configure The Graph, Etherscan and optionally CoinGecko/RPC access locally. Never commit credentials.
+For live collection, copy `.env.example` to `.env` and configure The Graph, Etherscan and optionally CoinGecko/RPC access locally. Never commit credentials. Use the explicit step-by-step [Data_Collection.ipynb](Data_Collection.ipynb) with the original research date (2026-11-20). It covers the historical TVL/market/fees series, the single-day RPC and Etherscan events, GraphQL reserve history and the three independent USDC checks, without modifying the final EDA notebook.
 
 ```bash
 python -m src.data_collection --refresh
